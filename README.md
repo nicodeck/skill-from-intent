@@ -2,7 +2,7 @@
 
 Write a Claude Code skill from your intent.
 
-![You write intent.md. /skill-from-intent grills you, then writes the implementation in SKILL.md. The agent runs it.](docs/flow.svg)
+![You write intent.md, /skill-from-intent asks you questions, it writes SKILL.md, you run /<name>.](docs/flow.svg)
 
 ## Why
 
