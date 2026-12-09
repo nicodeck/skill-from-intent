@@ -34,19 +34,19 @@ else → Creation workflow
 - One file: `SKILL.md`.
   - Top = `assets/template.md`: frontmatter, brief, intent.
   - Bottom = layer 2, below the `# Layer 2 — Implementation` title.
-- The agent writes below the Layer 2 title only. Above it: the description, through `set-description.mts`.
+- The agent writes below the Layer 2 title only. Above it: the description, through `set-description.sh`.
 - The template's injection paths are absolute, so the skill loads from any subfolder (a relative path fails there, tested):
   - files of the skill → `${CLAUDE_SKILL_DIR}/…`
   - files of this skill, loaded by another skill (`references/skill-brief.md`) → `${CLAUDE_PROJECT_DIR}/.claude/skills/skill-from-intent/…`, never `${CLAUDE_SKILL_DIR}/../`: a `..` path is not run at load (tested).
 
 ### Scripts
 
-- `node ${CLAUDE_SKILL_DIR}/scripts/scaffold.mts [--replace] <skill-name>`, at the start of a creation:
+- `bash ${CLAUDE_SKILL_DIR}/scripts/scaffold.sh [--replace] <skill-name>`, at the start of a creation:
   - fills `assets/template.md`. The description stays the template's placeholder.
   - refuses if `intent.md` is missing.
   - refuses if `SKILL.md` is already an intent-first skill (it has the Layer 2 title).
   - refuses if `SKILL.md` exists. `--replace` (old skill) moves it to `SKILL.old.md` first.
-- `node ${CLAUDE_SKILL_DIR}/scripts/set-description.mts <skill-name> "<description>"`, at the end:
+- `bash ${CLAUDE_SKILL_DIR}/scripts/set-description.sh <skill-name> "<description>"`, at the end:
   - replaces the description line of the frontmatter.
   - writes it as a quoted YAML string, so a `:` cannot break the frontmatter.
 
@@ -84,7 +84,7 @@ Plain language, the tone of the manifesto:
 if intent.md is missing:
   explain the intent-first model (guidelines), invite the user to write intent.md
   wait for intent.md
-node ${CLAUDE_SKILL_DIR}/scripts/scaffold.mts --replace <name>     # old SKILL.md → SKILL.old.md
+bash ${CLAUDE_SKILL_DIR}/scripts/scaffold.sh --replace <name>      # old SKILL.md → SKILL.old.md
 → Grilling and writing implementation; SKILL.old.md is a source for recommended answers
 ```
 
@@ -94,7 +94,7 @@ node ${CLAUDE_SKILL_DIR}/scripts/scaffold.mts --replace <name>     # old SKILL.m
 read intent.md
 read every skill, agent and script named in intent.md   # main agent: the questions need these details
   note for each: what it receives, what it produces, where it assumes a human
-if SKILL.md is missing → node ${CLAUDE_SKILL_DIR}/scripts/scaffold.mts <name>
+if SKILL.md is missing → bash ${CLAUDE_SKILL_DIR}/scripts/scaffold.sh <name>
 round 1: cross-cutting questions (start, resume, end)
 for each section of intent.md:
   re-read intent.md          # the human may have changed it
@@ -111,7 +111,7 @@ for each section of intent.md:
 - Sections follow the titles of `intent.md`, one level below the Layer 2 title.
 - The flow is in pseudo-code.
 - Other decisions are short bullet points. Add the why only when it is useful, in the same bullet.
-- Deterministic task → a script in `<skill>/scripts/`, in TypeScript (`.mts`), run with `node ${CLAUDE_SKILL_DIR}/scripts/<name>.mts` (a relative path resolves from the repo root). Bash or Python only for a reason the human validates.
+- Deterministic task → a script in `<skill>/scripts/`, run with its absolute path, `${CLAUDE_SKILL_DIR}/scripts/<name>` (a relative path resolves from the repo root).
 - Nothing enters the file without the human's answer. Each addition is asked in a grilling round.
 - A decision with stakes: one question. Minor additions, without stakes: one batch question.
 
@@ -140,7 +140,7 @@ re-unfold only the parts that changed; keep the other validated decisions
 audit
 if the description is still the template's placeholder:
   ask the user for the description
-  run node ${CLAUDE_SKILL_DIR}/scripts/set-description.mts
+  run bash ${CLAUDE_SKILL_DIR}/scripts/set-description.sh
 if SKILL.old.md exists → delete it   # git keeps the old version
 propose a MR   # adapt it if the user already said what they want
 on the user's ok → commits, then the MR, the project's usual way
