@@ -15,8 +15,8 @@ So a skill has three layers:
 
 | Layer | Nature | Author | Committed |
 | ----- | ------ | ------ | --------- |
-| 1. Intention | The folded flow: what the human wants, in a few words | Human only | Yes |
-| 2. Implementation | The same flow, unfolded: every case, every branch, every detail | AI, validated by the human | Yes |
+| 1. Intention | What the human wants, in a few words | Human only | Yes |
+| 2. Implementation | The full workflow: every case, every branch, every detail | AI, validated by the human | Yes |
 | 3. Interpretation | What the agent does during a run | AI | No |
 
 Layer 2 adds no intent: it is layer 1, unfolded.

@@ -6,13 +6,13 @@ This skill is built with skill-from-intent, in three layers. You receive two of 
 
 | Layer | Nature | Author | Committed |
 | ----- | ------ | ------ | --------- |
-| 1. Intention | The folded flow: what the human wants, in a few words | Human only | Yes |
-| 2. Implementation | The same flow, unfolded: every case, every branch, every detail | AI, validated by the human | Yes |
+| 1. Intention | What the human wants, in a few words | Human only | Yes |
+| 2. Implementation | The full workflow: every case, every branch, every detail | AI, validated by the human | Yes |
 | 3. Interpretation | What the agent does during a run | AI | No |
 
 ## Principles
 
-1. **Layer 1 is the folded flow. Layer 2 is the same flow, unfolded.** Both express the same intention.
+1. **Layer 1 says what the human wants. Layer 2 is the full workflow.** Both express the same intention.
 2. **Layer 1 always wins.** Layer 2 refines it. It never contradicts it.
 3. **Layer 3 is disposable.** Below layer 2, everything belongs to the run.
 
