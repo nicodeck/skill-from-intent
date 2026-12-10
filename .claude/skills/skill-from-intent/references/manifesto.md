@@ -13,8 +13,8 @@ Un manifeste pour écrire des skills qu'on comprend, qu'on trace et qu'on améli
 
 | Couche | Nature | Auteur | Committé |
 | ------ | ------ | ------ | -------- |
-| 1. Intention | Le flux plié : ce que l'humain veut, en peu de mots | Humain seul | Oui |
-| 2. Implémentation | Le même flux déplié : chaque cas, chaque branche, chaque détail | IA, validée par l'humain | Oui |
+| 1. Intention | Ce que l'humain veut, en peu de mots | Humain seul | Oui |
+| 2. Implémentation | Le workflow complet : chaque cas, chaque branche, chaque détail | IA, validée par l'humain | Oui |
 | 3. Interprétation | Ce que l'agent fait pendant un run | IA | Non |
 
 La couche 2 n'ajoute pas d'intention : c'est la couche 1, dépliée.
